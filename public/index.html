@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Foods POC</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+    }
+
+    h1 {
+      margin-bottom: 10px;
+    }
+
+    .disclaimer {
+      padding: 10px;
+      background-color: #fff3cd;
+      border: 1px solid #ffeeba;
+      margin-bottom: 20px;
+    }
+
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      max-width: 700px;
+    }
+
+    th, td {
+      border: 1px solid #ccc;
+      padding: 10px;
+      text-align: left;
+    }
+
+    th {
+      background-color: #f4f4f4;
+    }
+  </style>
+</head>
+<body>
+  <h1>Food Items</h1>
+
+  <div class="disclaimer">
+    This application is student work and is for demonstration of web development skills only.
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Food Name</th>
+        <th>Price</th>
+      </tr>
+    </thead>
+    <tbody id="foodsTableBody">
+    </tbody>
+  </table>
+
+  <script>
+    async function loadFoods() {
+      try {
+        const response = await fetch("/foods");
+        const foods = await response.json();
+
+        const tableBody = document.getElementById("foodsTableBody");
+        tableBody.innerHTML = "";
+
+        foods.forEach(food => {
+          const row = document.createElement("tr");
+
+          row.innerHTML = `
+            <td>${food.id}</td>
+            <td>${food.name}</td>
+            <td>$${food.price.toFixed(2)}</td>
+          `;
+
+          tableBody.appendChild(row);
+        });
+      } catch (error) {
+        console.error("Error loading foods:", error);
+      }
+    }
+
+    window.addEventListener("DOMContentLoaded", loadFoods);
+  </script>
+</body>
+</html>
